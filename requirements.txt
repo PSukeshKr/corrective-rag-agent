@@ -1,0 +1,10 @@
+pydantic>=2.6.0
+numpy>=1.26.0
+faiss-cpu>=1.8.0
+sentence-transformers>=2.6.0
+rank-bm25>=0.2.2
+transformers>=4.40.0
+torch>=2.2.0
+duckduckgo-search>=6.0.0
+rouge-score>=0.1.2
+pytest>=8.0.0

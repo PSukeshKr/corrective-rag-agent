@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corrective-rag-agent"
+version = "0.1.0"
+description = "Stateful Corrective RAG (CRAG) agent with Hybrid Retrieval (BM25 + Dense + RRF), Cross-Encoder grading, bounded query-rewriting retries, and DuckDuckGo fallback."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.6.0",
+    "numpy>=1.26.0",
+    "faiss-cpu>=1.8.0",
+    "sentence-transformers>=2.6.0",
+    "rank-bm25>=0.2.2",
+    "transformers>=4.40.0",
+    "torch>=2.2.0",
+    "duckduckgo-search>=6.0.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "rouge-score>=0.1.2",
+    "bert-score>=0.3.13",
+    "datasets>=2.18.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
